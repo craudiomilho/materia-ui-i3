@@ -1,0 +1,37 @@
+! Materia-UI — paleta FF7 para aplicativos X11 (xterm, urxvt, etc.)
+! Carregado com: xrdb -merge ~/.config/i3/materia-ui/Xresources
+
+*foreground:      #f0f0f4
+*background:      #050826
+*color0:          #000020
+*color1:          #e83838
+*color2:          #5ce46c
+*color3:          #f0e442
+*color4:          #2444dc
+*color5:          #a05cff
+*color6:          #38c8e8
+*color7:          #c4ccff
+*color8:          #44466c
+*color9:          #ff5555
+*color10:         #7cf4a0
+*color11:         #fff27a
+*color12:         #6088f4
+*color13:         #c08cff
+*color14:         #7cf4ff
+*color15:         #ffffff
+
+*cursorColor:     #7cf4ff
+*highlightColor:  #2444dc
+*highlightTextColor: #ffffff
+
+Xft.dpi:          96
+Xft.antialias:    true
+Xft.hinting:      true
+Xft.rgba:         rgb
+
+! Fontes (Reactor7 instalada em ~/.local/share/fonts/Materia-UI)
+XTerm*faceName:   Reactor7
+XTerm*faceSize:   14
+UXTerm*faceName:  Reactor7
+UXTerm*faceSize:  14
+URxvt.font:       xft:Reactor7:size=14

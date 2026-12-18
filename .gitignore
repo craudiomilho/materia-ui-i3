@@ -1,0 +1,4 @@
+build/
+backup-i3/
+__pycache__/
+*.pyc
