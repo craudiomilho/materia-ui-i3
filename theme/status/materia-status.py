@@ -226,9 +226,9 @@ vol_cache = {"t": 0, "v": None}
 
 
 def _vol_color(muted, pct):
-    if muted:
+    if muted or pct > 100:
         return RED
-    return YELLOW if pct >= 80 else INK
+    return YELLOW if pct == 100 else INK
 
 
 def mod_vol():
