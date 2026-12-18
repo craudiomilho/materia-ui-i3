@@ -225,6 +225,12 @@ def mod_disk():
 vol_cache = {"t": 0, "v": None}
 
 
+def _vol_color(muted, pct):
+    if muted:
+        return RED
+    return YELLOW if pct >= 80 else INK
+
+
 def mod_vol():
     if not shutil.which("pactl"):
         return []
@@ -232,12 +238,15 @@ def mod_vol():
     if now - vol_cache["t"] < 1.5 and vol_cache["v"] is not None:
         muted, pct = vol_cache["v"]
         return tile("VOL", "MUDO" if muted else f"{pct}%",
-                    RED if muted else INK)
+                    _vol_color(muted, pct))
     try:
+        env = dict(os.environ, LC_ALL="C")
         muted = "Mute: yes" in subprocess.check_output(
-            ["pactl", "get-sink-mute", "@DEFAULT_SINK@"], text=True, stderr=subprocess.DEVNULL)
+            ["pactl", "get-sink-mute", "@DEFAULT_SINK@"], text=True,
+            stderr=subprocess.DEVNULL, env=env)
         out = subprocess.check_output(
-            ["pactl", "get-sink-volume", "@DEFAULT_SINK@"], text=True, stderr=subprocess.DEVNULL)
+            ["pactl", "get-sink-volume", "@DEFAULT_SINK@"], text=True,
+            stderr=subprocess.DEVNULL, env=env)
         pct = 0
         for tok in out.replace("/", " ").split():
             if tok.endswith("%"):
@@ -245,7 +254,7 @@ def mod_vol():
                 break
         vol_cache["t"] = now
         vol_cache["v"] = (muted, pct)
-        return tile("VOL", "MUDO" if muted else f"{pct}%", RED if muted else (YELLOW if pct >= 80 else INK))
+        return tile("VOL", "MUDO" if muted else f"{pct}%", _vol_color(muted, pct))
     except Exception:
         return []
 
